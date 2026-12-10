@@ -2,7 +2,7 @@
 const API_BASE= "https://matthew-dean-brown.github.io/lifechoices_api/";
 
 //Use fetch() with .then() to get all books and log them to the console
-fetch(`${API_BASE}books`)
+fetch(`${API_BASE}`)
     .then(response => {
         if (!response.ok) {
             throw new Error(`not found: ${response.status}`);
@@ -20,7 +20,7 @@ fetch(`${API_BASE}books`)
 //Rewrite the same request as an async function using async/awai
 async function getBooks() {
     try {
-        const response = await fetch(`${API_BASE}books`);
+        const response = await fetch(`${API_BASE}`);
         if (!response.ok) {
             throw new Error(`not found: ${response.status}`);
         }
@@ -34,7 +34,7 @@ async function getBooks() {
 // Fetch a single book by its id and log its title and year using a template literal
 async function getBookById(id) {
     try {
-        const response = await fetch(`${API_BASE}books/${id}`);
+        const response = await fetch(`${API_BASE}/${id}`);
         if (!response.ok) {
             throw new Error(`not found: ${response.status}`);
         }
